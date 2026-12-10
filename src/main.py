@@ -14,10 +14,7 @@ logger = Logger("Control")
 
 async def charge_user(actor, event_name: str) -> None:
     """ charge the user for an event """
-    charge_event = await actor.charge(event_name=event_name)
-    if charge_event.event_charge_limit_reached:
-        logger.warning(f"charge event '{event_name}' limit reached, exiting...")
-        await actor.exit()
+    await actor.charge(event_name=event_name)
 
 
 async def push_post(
